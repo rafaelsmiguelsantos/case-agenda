@@ -1,6 +1,6 @@
 # Documentação (português)
 
-> Tradução da documentação em [../](../README.md). O código, os testes, os
+> Tradução da documentação em [docs/](../README.md). O código, os testes, os
 > rótulos dos diagramas e as mensagens da API seguem em inglês — isto aqui é a
 > documentação, não uma segunda versão do projeto.
 

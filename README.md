@@ -1,24 +1,27 @@
 # Agenda
 
-*English · [Português](README.pt-BR.md)*
+*Português · [English](README.en.md)*
 
-A contact agenda — name, e-mail and phone — built for the .NET + Vue technical
-case study. **.NET 10** backend in clean/hexagonal architecture with CQRS,
-**Vue 3 + PrimeVue** frontend with a CSS 3D interface, seventeen documented
-business rules, 230 tests.
+> O código, os testes e as mensagens da API estão em inglês; a documentação
+> existe nos dois idiomas.
+
+Uma agenda de contatos — nome, e-mail e telefone — construída para o case
+técnico de .NET + Vue. Backend em **.NET 10** com arquitetura limpa/hexagonal e
+CQRS, frontend em **Vue 3 + PrimeVue** com interface 3D em CSS, dezessete
+regras de negócio documentadas, 230 testes.
 
 ```
-Agenda.Domain          the rules. Zero package references, zero I/O.
-Agenda.Application     one handler per use case, CQRS, the ports.
-Agenda.Infrastructure  EF Core (writes), Dapper (reads), JWT, PBKDF2, RabbitMQ.
-Agenda.Api             controllers, Swagger, RFC 7807 problem details.
+Agenda.Domain          as regras. Zero referências de pacote, zero I/O.
+Agenda.Application     um handler por caso de uso, CQRS, as portas.
+Agenda.Infrastructure  EF Core (escritas), Dapper (leituras), JWT, PBKDF2, RabbitMQ.
+Agenda.Api             controllers, Swagger, documentos de problema RFC 7807.
 frontend               Vue 3 + PrimeVue 4, CSS 3D, Pinia, Vitest.
-docs                   the rules, the architecture and the drawings.
+docs                   as regras, a arquitetura e os desenhos.
 ```
 
-![Hexagonal architecture](docs/diagrams/hexagon.svg)
+![Arquitetura hexagonal](docs/diagrams/hexagon.svg)
 
-## Run it
+## Como rodar
 
 ```powershell
 dotnet run --project backend/src/Agenda.Api
@@ -28,19 +31,19 @@ dotnet run --project backend/src/Agenda.Api
 npm install --prefix frontend; npm run dev --prefix frontend
 ```
 
-<http://localhost:5173> — sign in with **demo@agenda.dev** / **agenda123**.
-Swagger is at <http://localhost:5062/swagger>.
+<http://localhost:5173> — entre com **demo@agenda.dev** / **agenda123**. O
+Swagger está em <http://localhost:5062/swagger>.
 
-Or the whole stack, RabbitMQ included, at <http://localhost:8080>:
+Ou a pilha inteira, RabbitMQ incluído, em <http://localhost:8080>:
 
 ```powershell
 docker compose up --build
 ```
 
-Full instructions and every configuration key:
-[docs/getting-started.md](docs/getting-started.md).
+Instruções completas e cada chave de configuração:
+[docs/pt-BR/primeiros-passos.md](docs/pt-BR/primeiros-passos.md).
 
-## Test it
+## Como testar
 
 ```powershell
 dotnet test Agenda.slnx
@@ -50,43 +53,43 @@ dotnet test Agenda.slnx
 npm test --prefix frontend
 ```
 
-163 backend tests (domain, application, integration over real HTTP) and 60
-frontend tests. See [docs/testing.md](docs/testing.md).
+163 testes de backend (domínio, aplicação e integração sobre HTTP real) e 67 de
+frontend. Veja [docs/pt-BR/testes.md](docs/pt-BR/testes.md).
 
-## What is in here
+## O que tem aqui
 
-| Asked for | Where it is |
+| Pedido | Onde está |
 | --- | --- |
-| Business rules and validations | 17 numbered rules — [docs/business-rules.md](docs/business-rules.md) |
-| Design patterns, DI, interfaces | ports and adapters, repositories, unit of work, pipeline behaviours — [docs/architecture.md](docs/architecture.md) |
-| Entity Framework | EF Core 10 on the write side, migrations, filtered unique indexes, concurrency token |
-| Accessory libraries | Dapper (read side), AutoMapper, FluentValidation, MediatR |
-| Swagger | `/swagger`, with JWT, examples and documented response codes |
-| Code organisation | four backend projects with an enforced dependency rule |
-| Backend test coverage | 163 tests, architecture tests included |
-| Strong use of components | 22 Vue components in four layers — [docs/frontend.md](docs/frontend.md) |
-| CQRS | separate command/query markers, EF for writes and Dapper for reads |
-| Authentication and security | JWT bearer, PBKDF2-HMAC-SHA256, per-owner isolation, opaque login failures |
-| RabbitMQ | domain events on a topic exchange, opt-in, published after the commit |
-| Frontend test coverage | 60 Vitest tests |
-| Dockerfile | one per side plus `docker-compose.yml` with RabbitMQ |
-| Clean + hexagonal architecture | and `ArchitectureTests`, so it stays that way |
-| Architecture drawing | [docs/diagrams/](docs/diagrams/) — SVG plus six Mermaid diagrams |
-| 3D PrimeVue interface | shared perspective stage, pointer tilt, flipping cards, glass surfaces, and a flat fallback under `prefers-reduced-motion` |
+| Regras de negócio e validações | 17 regras numeradas — [docs/pt-BR/regras-de-negocio.md](docs/pt-BR/regras-de-negocio.md) |
+| Padrões de projeto, DI, interfaces | portas e adaptadores, repositórios, unidade de trabalho, comportamentos de pipeline — [docs/pt-BR/arquitetura.md](docs/pt-BR/arquitetura.md) |
+| Entity Framework | EF Core 10 no lado de escrita, migrations, índices únicos filtrados, token de concorrência |
+| Bibliotecas acessórias | Dapper (lado de leitura), AutoMapper, FluentValidation, MediatR |
+| Swagger | `/swagger`, com JWT, exemplos e códigos de resposta documentados |
+| Organização do código | quatro projetos de backend com uma regra de dependência garantida |
+| Cobertura de testes no backend | 163 testes, testes de arquitetura inclusive |
+| Forte uso de componentes | 22 componentes Vue em quatro camadas — [docs/pt-BR/frontend.md](docs/pt-BR/frontend.md) |
+| CQRS | marcadores separados de comando/consulta, EF para escritas e Dapper para leituras |
+| Autenticação e segurança | JWT bearer, PBKDF2-HMAC-SHA256, isolamento por dono, falhas de login opacas |
+| RabbitMQ | eventos de domínio em um exchange de tópico, opcional, publicados depois do commit |
+| Cobertura de testes no frontend | 67 testes com Vitest |
+| Dockerfile | um por lado, mais `docker-compose.yml` com RabbitMQ |
+| Arquitetura limpa + hexagonal | e `ArchitectureTests`, para que continue assim |
+| Desenho de arquitetura | [docs/diagrams/](docs/diagrams/) — SVG mais seis diagramas Mermaid |
+| Interface 3D com PrimeVue | palco de perspectiva compartilhada, tilt pelo ponteiro, cartões que viram, superfícies de vidro, e um fallback plano sob `prefers-reduced-motion` |
 
-## Documentation
+## Documentação
 
-Start at [docs/README.md](docs/README.md). The one document to read is
-[docs/architecture.md](docs/architecture.md); the one picture is
+Comece em [docs/pt-BR/README.md](docs/pt-BR/README.md). O documento para ler é
+[docs/pt-BR/arquitetura.md](docs/pt-BR/arquitetura.md); a figura para olhar é
 [docs/diagrams/hexagon.svg](docs/diagrams/hexagon.svg).
 
-## Notes
+## Observações
 
-- The database is SQLite: a file, created and migrated on first run, seeded
-  with a demo account and six contacts in development.
-- Messaging is off by default, so the stack runs with no broker installed. The
-  compose file turns it on.
-- The JWT signing key in `appsettings.json` is a labelled development
-  placeholder, not a secret. A deployment must supply its own.
-- Why each of these choices, and what the alternative was:
-  [docs/decisions.md](docs/decisions.md).
+- O banco é SQLite: um arquivo, criado e migrado na primeira execução, semeado
+  com uma conta de demonstração e seis contatos em desenvolvimento.
+- A mensageria vem desligada, então a pilha roda sem broker instalado. O arquivo
+  de compose a liga.
+- A chave de assinatura JWT no `appsettings.json` é um valor de desenvolvimento
+  rotulado como tal, não um segredo. Um ambiente real precisa fornecer a sua.
+- Por que cada uma dessas escolhas, e qual era a alternativa:
+  [docs/pt-BR/decisoes.md](docs/pt-BR/decisoes.md).
