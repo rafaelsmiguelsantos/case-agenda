@@ -1,0 +1,22 @@
+%% What `docker compose up` brings up, and how the pieces talk.
+flowchart TB
+    subgraph browser["Browser"]
+        SPA["Vue 3 SPA<br/><small>PrimeVue · 3D surfaces</small>"]
+    end
+
+    subgraph compose["docker compose"]
+        WEB["agenda-web<br/>nginx :8080<br/><small>static bundle + /api reverse proxy</small>"]
+        API["agenda-api<br/>ASP.NET Core :8080<br/><small>Swagger at /swagger</small>"]
+        MQ["rabbitmq:4-management<br/>:5672 · UI :15672"]
+        VOL[("agenda-data<br/><small>named volume — agenda.db</small>")]
+    end
+
+    SPA -->|"http://localhost:8080"| WEB
+    WEB -->|"proxy /api"| API
+    API -->|"SQLite file"| VOL
+    API -.->|"publish agenda.events<br/>(only when RabbitMq__Enabled=true)"| MQ
+
+    classDef box fill:#1a2140,stroke:#4e5680,color:#f4f6ff
+    classDef opt fill:#101428,stroke:#3a4166,color:#c3c9e8
+    class SPA,WEB,API box
+    class MQ,VOL opt

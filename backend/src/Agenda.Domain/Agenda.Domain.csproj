@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Domain layer: the hexagon core.
+    It has NO dependency on any framework, database or transport library.
+  -->
+
+</Project>

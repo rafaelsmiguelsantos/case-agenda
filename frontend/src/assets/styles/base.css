@@ -1,0 +1,185 @@
+/* Global reset, typography and the reusable 3D primitives. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--scene-bg);
+  color: var(--text-base);
+  font-family:
+    'Inter var', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--text-strong);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--brand-300);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--brand-200);
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Scrollbar --------------------------------------------------------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(129, 140, 248, 0.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.3);
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.5);
+  background-clip: content-box;
+}
+
+/* ---- 3D primitives ----------------------------------------------------- */
+
+/*
+  A stage establishes the shared perspective. Children that opt into
+  `.is-3d` are positioned in that space rather than in their own.
+*/
+.stage {
+  perspective: var(--stage-perspective);
+  perspective-origin: 50% 32%;
+  /*
+    A stage establishes the perspective its children are placed in; it must not
+    also be `preserve-3d`. That would put the stage itself into its parent's 3D
+    space, and where stages nest -- the shell is one, a card grid inside it is
+    another -- the two perspectives compose. The plates are then painted far
+    from their layout boxes, and the browser hit tests every control they carry
+    at the wrong place: buttons simply stop answering the mouse.
+  */
+}
+
+.is-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* The glass plate every panel is made of. */
+.glass {
+  position: relative;
+  background: linear-gradient(
+    140deg,
+    var(--surface-glass-strong) 0%,
+    var(--surface-glass) 55%,
+    rgba(12, 17, 38, 0.72) 100%
+  );
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: var(--depth-2);
+}
+
+/* The single top-left light source, rendered as a 1px bevel. */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    var(--surface-highlight) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-faint {
+  color: var(--text-faint);
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden but announced by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

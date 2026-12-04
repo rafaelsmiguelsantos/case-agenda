@@ -1,0 +1,74 @@
+# The whole stack: API, SPA behind nginx, and RabbitMQ.
+#
+#   docker compose up --build        http://localhost:8080
+#
+# Unlike the default local setup, messaging is ON here — this is the way to
+# watch the domain events actually being published. Bind a queue to the
+# `agenda.events` topic exchange with routing key `agenda.contact.*` in the
+# management UI at http://localhost:15672 (agenda / agenda), then add or star a
+# contact.
+
+name: agenda
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: agenda-api:local
+    ports:
+      - "5062:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Agenda: "Data Source=/data/agenda.db"
+      Database__SeedDemoData: "true"
+      # Development-only value, supplied here so the stack runs out of the box.
+      # A real deployment must inject its own secret.
+      Jwt__SigningKey: "compose-only-signing-key-change-me-0123456789abcdef"
+      Jwt__Issuer: agenda-api
+      Jwt__Audience: agenda-api
+      RabbitMq__Enabled: "true"
+      RabbitMq__HostName: rabbitmq
+      RabbitMq__UserName: agenda
+      RabbitMq__Password: agenda
+      # nginx is the browser's origin, so it is the only one that needs allowing.
+      Cors__AllowedOrigins__0: "http://localhost:8080"
+    volumes:
+      - agenda-data:/data
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+    image: agenda-web:local
+    ports:
+      - "8080:8080"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    hostname: agenda-rabbit
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: agenda
+      RABBITMQ_DEFAULT_PASS: agenda
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  agenda-data:
+  rabbit-data:

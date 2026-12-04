@@ -1,0 +1,22 @@
+%% GET /api/contacts — the read side. No aggregate is ever materialised.
+sequenceDiagram
+    autonumber
+    actor U as User (Vue SPA)
+    participant C as ContactsController
+    participant M as MediatR pipeline
+    participant H as SearchContactsQueryHandler
+    participant D as DapperContactReadRepository
+    participant S as SQLite
+
+    U->>C: GET /api/contacts?search=ana&page=1&pageSize=12
+    C->>M: Send(SearchContactsQuery)
+    M->>M: validate page, pageSize (<= 100)
+    M->>H: handle
+    H->>D: SearchAsync(ownerId, filters, paging)
+    D->>S: QueryMultiple — page rows + total count
+    note right of S: OwnerId predicate (BR-11) and<br/>DeletedAtUtc IS NULL (BR-10)<br/>are part of every statement
+    S-->>D: ContactRow[] + count
+    D->>D: ToDto(today) — reuses the domain value objects,<br/>so the phone mask and the initials<br/>have one implementation
+    D-->>H: PagedResult&lt;ContactDto&gt;
+    H-->>C: PagedResult
+    C-->>U: 200 + items, page, total, totalPages

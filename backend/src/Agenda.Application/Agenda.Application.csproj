@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Application layer: use cases (CQRS handlers) and the PORTS the hexagon
+    requires from the outside world. No infrastructure reference allowed.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Agenda.Domain\Agenda.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="AutoMapper" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Use case handlers stay internal: nothing outside this assembly may call
+      them directly, they are reached through MediatR. The unit test project is
+      the single exception, so the handlers can be exercised in isolation.
+    -->
+    <InternalsVisibleTo Include="Agenda.Application.Tests" />
+  </ItemGroup>
+
+</Project>

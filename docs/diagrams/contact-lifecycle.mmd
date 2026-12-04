@@ -1,0 +1,18 @@
+%% BR-10 — deletion is logical and reversible for 30 days.
+stateDiagram-v2
+    [*] --> Live : Contact.Create<br/>BR-01..BR-08, BR-12
+    Live --> Live : Update (BR-13 no-op if nothing changed)
+    Live --> Live : ChangeFavorite (BR-09 quota)
+    Live --> Deleted : Delete<br/>sets DeletedAtUtc, clears IsFavorite
+    Deleted --> Live : Restore<br/>within 30 days, re-checks BR-04, BR-05, BR-12
+    Deleted --> Expired : 30 days elapse
+    Expired --> [*] : restore refused (409 BR-10)<br/>row stays for audit
+
+    note right of Deleted
+        Hidden from every list by the EF
+        global query filter and by the
+        DeletedAtUtc IS NULL predicate
+        in the Dapper queries.
+        Cannot be edited, starred or
+        deleted a second time.
+    end note

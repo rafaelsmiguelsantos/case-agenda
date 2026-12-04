@@ -1,0 +1,31 @@
+# .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+TestResults/
+*.user
+*.suo
+.vs/
+
+# The SQLite database is recreated on start
+*.db
+*.db-shm
+*.db-wal
+
+# Node
+node_modules/
+dist/
+coverage/
+npm-debug.log*
+
+# Local configuration and secrets — never commit a real signing key
+appsettings.Local.json
+.env.local
+.env.*.local
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

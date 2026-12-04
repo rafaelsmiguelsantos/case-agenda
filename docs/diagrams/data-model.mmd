@@ -1,0 +1,27 @@
+%% The relational model created by the InitialSchema migration.
+erDiagram
+    USERS ||--o{ CONTACTS : owns
+
+    USERS {
+        TEXT  Id              PK "GUID"
+        TEXT  DisplayName     "3..120"
+        TEXT  Email           "unique, lower-cased — UX_Users_Email (BR-16)"
+        TEXT  PasswordHash    "PBKDF2-HMAC-SHA256, per-user salt (BR-15)"
+        TEXT  CreatedAtUtc
+    }
+
+    CONTACTS {
+        TEXT    Id            PK "GUID"
+        TEXT    OwnerId       FK "BR-11 — in every query predicate"
+        TEXT    Name          "ContactName VO, 3..120 (BR-01)"
+        TEXT    Email         "EmailAddress VO, lower-cased (BR-02)"
+        TEXT    Phone         "PhoneNumber VO, digits only (BR-03)"
+        INTEGER Category      "ContactCategory (BR-06)"
+        TEXT    BirthDate     "nullable date, age derived (BR-07)"
+        TEXT    Notes         "nullable, <= 500 (BR-08)"
+        INTEGER IsFavorite    "quota 25 per owner (BR-09)"
+        TEXT    CreatedAtUtc
+        TEXT    UpdatedAtUtc
+        TEXT    DeletedAtUtc  "nullable — logical deletion (BR-10)"
+        INTEGER Version       "optimistic concurrency token (BR-14)"
+    }

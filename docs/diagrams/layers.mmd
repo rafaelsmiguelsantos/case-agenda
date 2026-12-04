@@ -1,0 +1,27 @@
+%% Clean architecture rings. Every arrow is a real ProjectReference;
+%% there are no others, and ArchitectureTests fails the build if one appears.
+flowchart LR
+    subgraph outer["Outer ring — adapters, frameworks, I/O"]
+        API["Agenda.Api<br/><small>controllers · Swagger · JWT<br/>problem details</small>"]
+        INFRA["Agenda.Infrastructure<br/><small>EF Core · Dapper · RabbitMQ<br/>PBKDF2 · JWT issuer · clock</small>"]
+    end
+
+    subgraph app["Application ring — use cases"]
+        APP["Agenda.Application<br/><small>commands · queries · validators<br/>ports · behaviours · mapping</small>"]
+    end
+
+    subgraph core["Domain ring — business rules"]
+        DOM["Agenda.Domain<br/><small>Contact · User · value objects<br/>AgendaPolicy · domain events</small>"]
+    end
+
+    API --> APP
+    INFRA --> APP
+    APP --> DOM
+    API -. "composition root only<br/>(AddInfrastructure)" .-> INFRA
+
+    classDef ring fill:#1a2140,stroke:#4e5680,color:#f4f6ff
+    classDef appc fill:#2a3050,stroke:#818cf8,color:#f4f6ff
+    classDef domc fill:#3730a3,stroke:#a5b4fc,color:#ffffff
+    class API,INFRA ring
+    class APP appc
+    class DOM domc

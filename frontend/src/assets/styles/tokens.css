@@ -1,0 +1,91 @@
+/*
+  Design tokens for the Agenda interface.
+
+  The whole visual language is built on three ideas:
+    1. depth  — every surface sits on a named z-plane with a matching shadow;
+    2. light  — one light source, top-left, so highlights and shadows agree;
+    3. glass  — surfaces are translucent, letting the animated scene behind
+                show through, which is what makes the depth readable.
+*/
+
+:root {
+  /* ---- Brand ramp ------------------------------------------------------ */
+  --brand-50: #eef2ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+
+  --accent-400: #22d3ee;
+  --accent-500: #06b6d4;
+  --magenta-400: #e879f9;
+  --lime-400: #a3e635;
+  --amber-400: #fbbf24;
+  --rose-400: #fb7185;
+
+  /* ---- Scene ----------------------------------------------------------- */
+  --scene-bg: #070a18;
+  --scene-bg-soft: #0d1228;
+  --scene-grid: rgba(129, 140, 248, 0.08);
+
+  /* ---- Glass surfaces -------------------------------------------------- */
+  --surface-glass: rgba(20, 26, 51, 0.62);
+  --surface-glass-strong: rgba(26, 33, 64, 0.86);
+  --surface-glass-soft: rgba(129, 140, 248, 0.06);
+  --surface-border: rgba(148, 163, 214, 0.18);
+  --surface-border-strong: rgba(165, 180, 252, 0.38);
+  --surface-highlight: rgba(255, 255, 255, 0.14);
+
+  /* ---- Text ------------------------------------------------------------ */
+  --text-strong: #f4f6ff;
+  --text-base: #cdd3f0;
+  --text-muted: #8b94bf;
+  --text-faint: #646d96;
+
+  /* ---- Depth ----------------------------------------------------------- */
+  /* One light source: every shadow falls down and to the right. */
+  --depth-1: 0 1px 2px rgba(3, 6, 20, 0.5), 0 2px 8px rgba(3, 6, 20, 0.3);
+  --depth-2: 0 4px 10px rgba(3, 6, 20, 0.5), 0 10px 28px rgba(3, 6, 20, 0.38);
+  --depth-3: 0 10px 22px rgba(3, 6, 20, 0.55), 0 28px 60px rgba(3, 6, 20, 0.45);
+  --depth-4: 0 18px 40px rgba(3, 6, 20, 0.6), 0 48px 110px rgba(3, 6, 20, 0.52);
+  --glow-brand: 0 0 0 1px rgba(129, 140, 248, 0.35), 0 12px 40px rgba(99, 102, 241, 0.28);
+  --glow-accent: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 12px 40px rgba(6, 182, 212, 0.25);
+
+  /* ---- Geometry -------------------------------------------------------- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* ---- Perspective ----------------------------------------------------- */
+  /* Shared by every 3D surface so the whole page reads as one space. */
+  --stage-perspective: 1400px;
+  --tilt-lift: 14px;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 140ms;
+  --t-base: 260ms;
+  --t-slow: 520ms;
+
+  /* ---- Category hues --------------------------------------------------- */
+  --category-personal: var(--accent-400);
+  --category-work: var(--brand-400);
+  --category-family: var(--magenta-400);
+  --category-supplier: var(--lime-400);
+  --category-other: var(--text-muted);
+}
+
+/* Readers who ask for less motion get a still scene, not a broken one. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 1ms;
+    --t-base: 1ms;
+    --t-slow: 1ms;
+    --tilt-lift: 0px;
+  }
+}

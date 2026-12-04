@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Segoe UI, Inter, system-ui, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Agenda — hexagonal architecture</title>
+  <desc id="desc">The Agenda backend drawn as a hexagon. Driving adapters on the left (REST controllers, HTTP current user) call the application core through ports. The core holds the application layer and, inside it, the domain. Driven adapters on the right (EF Core repositories, Dapper read repository, unit of work, RabbitMQ publisher, PBKDF2 hasher, JWT issuer, system clock) implement the outbound ports.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1228"/>
+      <stop offset="1" stop-color="#070a18"/>
+    </linearGradient>
+    <linearGradient id="appFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3050"/>
+      <stop offset="1" stop-color="#1a2140"/>
+    </linearGradient>
+    <linearGradient id="domainFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#3730a3"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a5b4fc"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="700" fill="url(#bg)"/>
+
+  <!-- Legend / headings -->
+  <text x="500" y="44" text-anchor="middle" fill="#f4f6ff" font-size="24" font-weight="700">Agenda — ports and adapters</text>
+  <text x="500" y="70" text-anchor="middle" fill="#9aa2cc" font-size="14">dependencies point inwards only · the domain references nothing</text>
+
+  <text x="150" y="118" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="700" letter-spacing="1.5">DRIVING ADAPTERS</text>
+  <text x="500" y="118" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="700" letter-spacing="1.5">THE CORE</text>
+  <text x="850" y="118" text-anchor="middle" fill="#a5b4fc" font-size="13" font-weight="700" letter-spacing="1.5">DRIVEN ADAPTERS</text>
+
+  <!-- ===== The hexagon: application ring ===== -->
+  <polygon points="500,140 700,255 700,485 500,600 300,485 300,255"
+           fill="url(#appFill)" stroke="#818cf8" stroke-width="2"/>
+  <text x="500" y="178" text-anchor="middle" fill="#dfe3f6" font-size="16" font-weight="700">Agenda.Application</text>
+  <text x="500" y="200" text-anchor="middle" fill="#9aa2cc" font-size="12">use case handlers · validators · ports · pipeline behaviours</text>
+
+  <!-- Inner hexagon: domain -->
+  <polygon points="500,235 625,307 625,433 500,505 375,433 375,307"
+           fill="url(#domainFill)" stroke="#a5b4fc" stroke-width="2"/>
+  <text x="500" y="320" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">Agenda.Domain</text>
+  <text x="500" y="346" text-anchor="middle" fill="#e0e7ff" font-size="11.5">Contact · User</text>
+  <text x="500" y="364" text-anchor="middle" fill="#e0e7ff" font-size="11.5">ContactName · EmailAddress · PhoneNumber</text>
+  <text x="500" y="382" text-anchor="middle" fill="#e0e7ff" font-size="11.5">AgendaPolicy · domain events</text>
+  <text x="500" y="404" text-anchor="middle" fill="#c7d2fe" font-size="10.5" font-style="italic">zero package references</text>
+
+  <!-- ===== Driving side ===== -->
+  <g font-size="12.5">
+    <rect x="40" y="190" width="220" height="62" rx="12" fill="#1a2140" stroke="#4e5680"/>
+    <text x="150" y="215" text-anchor="middle" fill="#f4f6ff" font-weight="600">REST controllers</text>
+    <text x="150" y="235" text-anchor="middle" fill="#9aa2cc" font-size="11">Agenda.Api · Swagger · JWT</text>
+
+    <rect x="40" y="276" width="220" height="62" rx="12" fill="#1a2140" stroke="#4e5680"/>
+    <text x="150" y="301" text-anchor="middle" fill="#f4f6ff" font-weight="600">HttpCurrentUser</text>
+    <text x="150" y="321" text-anchor="middle" fill="#9aa2cc" font-size="11">reads the bearer claims</text>
+
+    <rect x="40" y="362" width="220" height="62" rx="12" fill="#101428" stroke="#3a4166" stroke-dasharray="5 4"/>
+    <text x="150" y="387" text-anchor="middle" fill="#c3c9e8" font-weight="600">Vue 3 SPA</text>
+    <text x="150" y="407" text-anchor="middle" fill="#6d769f" font-size="11">PrimeVue · outside the hexagon</text>
+  </g>
+
+  <!-- Driving ports on the hexagon edge -->
+  <g>
+    <circle cx="300" cy="300" r="9" fill="#0d1228" stroke="#a5b4fc" stroke-width="2.5"/>
+    <text x="290" y="282" text-anchor="end" fill="#a5b4fc" font-size="11.5" font-weight="600">ISender</text>
+    <circle cx="300" cy="380" r="9" fill="#0d1228" stroke="#a5b4fc" stroke-width="2.5"/>
+    <text x="290" y="362" text-anchor="end" fill="#a5b4fc" font-size="11.5" font-weight="600">ICurrentUser</text>
+  </g>
+
+  <path d="M262,221 C285,221 278,290 291,299" fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M262,307 C275,307 282,370 291,378" fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M150,362 L150,344" fill="none" stroke="#4e5680" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- ===== Driven side ===== -->
+  <g font-size="12.5">
+    <rect x="740" y="156" width="222" height="52" rx="12" fill="#1a2140" stroke="#4e5680"/>
+    <text x="851" y="178" text-anchor="middle" fill="#f4f6ff" font-weight="600">ContactRepository</text>
+    <text x="851" y="196" text-anchor="middle" fill="#9aa2cc" font-size="11">EF Core · SQLite</text>
+
+    <rect x="740" y="218" width="222" height="52" rx="12" fill="#1a2140" stroke="#4e5680"/>
+    <text x="851" y="240" text-anchor="middle" fill="#f4f6ff" font-weight="600">UnitOfWork</text>
+    <text x="851" y="258" text-anchor="middle" fill="#9aa2cc" font-size="11">commit then dispatch events</text>
+
+    <rect x="740" y="280" width="222" height="52" rx="12" fill="#1a2140" stroke="#4e5680"/>
+    <text x="851" y="302" text-anchor="middle" fill="#f4f6ff" font-weight="600">DapperContactReadRepository</text>
+    <text x="851" y="320" text-anchor="middle" fill="#9aa2cc" font-size="11">hand written SQL · read side</text>
+
+    <rect x="740" y="342" width="222" height="52" rx="12" fill="#1a2140" stroke="#4e5680"/>
+    <text x="851" y="364" text-anchor="middle" fill="#f4f6ff" font-weight="600">RabbitMqEventPublisher</text>
+    <text x="851" y="382" text-anchor="middle" fill="#9aa2cc" font-size="11">or NullEventPublisher</text>
+
+    <rect x="740" y="404" width="222" height="52" rx="12" fill="#1a2140" stroke="#4e5680"/>
+    <text x="851" y="426" text-anchor="middle" fill="#f4f6ff" font-weight="600">PasswordHasher · JwtIssuer</text>
+    <text x="851" y="444" text-anchor="middle" fill="#9aa2cc" font-size="11">PBKDF2-HMAC-SHA256 · JWT</text>
+
+    <rect x="740" y="466" width="222" height="52" rx="12" fill="#1a2140" stroke="#4e5680"/>
+    <text x="851" y="488" text-anchor="middle" fill="#f4f6ff" font-weight="600">SystemClock</text>
+    <text x="851" y="506" text-anchor="middle" fill="#9aa2cc" font-size="11">the only source of "now"</text>
+  </g>
+
+  <!-- Driven ports on the hexagon edge -->
+  <g font-size="11.5" font-weight="600" fill="#a5b4fc">
+    <circle cx="700" cy="275" r="9" fill="#0d1228" stroke="#a5b4fc" stroke-width="2.5"/>
+    <text x="692" y="258" text-anchor="end">IContactRepository · IUserRepository · IUnitOfWork</text>
+    <circle cx="700" cy="345" r="9" fill="#0d1228" stroke="#a5b4fc" stroke-width="2.5"/>
+    <text x="692" y="328" text-anchor="end">IContactReadRepository</text>
+    <circle cx="700" cy="415" r="9" fill="#0d1228" stroke="#a5b4fc" stroke-width="2.5"/>
+    <text x="692" y="398" text-anchor="end">IEventPublisher</text>
+    <circle cx="700" cy="470" r="9" fill="#0d1228" stroke="#a5b4fc" stroke-width="2.5"/>
+    <text x="692" y="453" text-anchor="end">IPasswordHasher · IAccessTokenIssuer · IClock</text>
+  </g>
+
+  <path d="M709,274 C725,274 730,186 738,182" fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M709,278 C725,278 730,240 738,244" fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M709,345 C724,345 730,303 738,306" fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M709,415 C724,415 730,370 738,368" fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M709,470 C724,470 730,432 738,430" fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M709,474 C724,474 730,490 738,492" fill="none" stroke="#a5b4fc" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Footnote -->
+  <text x="500" y="634" text-anchor="middle" fill="#9aa2cc" font-size="12.5">
+    ○ = port (an interface declared in Agenda.Application/Ports) · boxes on the right live in Agenda.Infrastructure
+  </text>
+  <text x="500" y="658" text-anchor="middle" fill="#6d769f" font-size="12">
+    Swapping SQLite for PostgreSQL, or RabbitMQ for anything else, touches only the right hand column.
+  </text>
+  <text x="500" y="682" text-anchor="middle" fill="#6d769f" font-size="12">
+    The direction of every arrow is asserted by ArchitectureTests.
+  </text>
+</svg>

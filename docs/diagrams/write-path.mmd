@@ -1,0 +1,39 @@
+%% POST /api/contacts — the write side, end to end.
+sequenceDiagram
+    autonumber
+    actor U as User (Vue SPA)
+    participant C as ContactsController
+    participant M as MediatR pipeline
+    participant V as CreateContactCommandValidator
+    participant H as CreateContactCommandHandler
+    participant A as Contact (aggregate)
+    participant R as IContactRepository<br/>(EF Core)
+    participant W as IUnitOfWork
+    participant B as IEventPublisher<br/>(RabbitMQ)
+
+    U->>C: POST /api/contacts + Bearer token
+    C->>M: Send(CreateContactCommand)
+    M->>M: LoggingBehavior — start timer
+    M->>V: validate
+    alt input is malformed
+        V--)C: InputValidationException
+        C--)U: 422 + errors per field
+    end
+    M->>H: handle
+    H->>R: CountByOwnerAsync (BR-12)
+    H->>A: Contact.Create(...) — BR-01..BR-08
+    A-->>H: contact + ContactCreated event
+    H->>R: ExistsWithEmailAsync / ExistsWithPhoneAsync (BR-04, BR-05)
+    alt already taken
+        H--)C: ConflictException("BR-04")
+        C--)U: 409 + code
+    end
+    H->>R: Add(contact)
+    H->>W: SaveChangesAsync
+    W->>W: collect domain events from the change tracker
+    W->>W: EF SaveChanges — unique index, Version token (BR-14)
+    W->>B: publish agenda.contact.created
+    note right of B: after the commit, never before:<br/>a broker outage must not roll back<br/>data the user was told was saved
+    W-->>H: committed
+    H-->>C: ContactDto (AutoMapper)
+    C-->>U: 201 Created + Location

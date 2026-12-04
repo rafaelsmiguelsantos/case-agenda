@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/backend/" />
+  <Folder Name="/backend/src/">
+    <Project Path="backend/src/Agenda.Api/Agenda.Api.csproj" />
+    <Project Path="backend/src/Agenda.Application/Agenda.Application.csproj" />
+    <Project Path="backend/src/Agenda.Domain/Agenda.Domain.csproj" />
+    <Project Path="backend/src/Agenda.Infrastructure/Agenda.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/backend/tests/">
+    <Project Path="backend/tests/Agenda.Api.IntegrationTests/Agenda.Api.IntegrationTests.csproj" />
+    <Project Path="backend/tests/Agenda.Application.Tests/Agenda.Application.Tests.csproj" />
+    <Project Path="backend/tests/Agenda.Domain.Tests/Agenda.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
